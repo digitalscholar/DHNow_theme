@@ -9,9 +9,10 @@
  * @package DHNow
  */
 
-$footer             = get_field( 'footer_options', 'option' );
-$footer_logo        = $footer['logo'];
-$footer_description = $footer['description'];
+$footer_logo        = get_field( 'footer_options_logo', 'option' );
+$footer_description = get_field( 'footer_options_description', 'option' );
+$footer_copyright   = get_field( 'footer_options_copyright', 'option', false );
+$footer_links       = get_field( 'footer_options_footer_links', 'option' );
 
 ?>
 
@@ -46,17 +47,37 @@ $footer_description = $footer['description'];
 					?>
                 </div>
             </div>
+			<div class="container">
+				<?php get_template_part( 'template-parts/external-links', null, array( 'class' => 'aligncenter' ) ); ?>
+			</div>
         </div> <!-- .footer-top -->
 
         <div class="footer-bottom">
             <div class="container">
                 <div class="site-info">
                     <div class="site-info-left">
-                        <p>© <?php echo date( 'Y' ); ?> Digital Humanities Now. All Rights Reserved</p>
+                        <p>© <?php echo date( 'Y' ) . ' ' . wp_kses_post( $footer_copyright ); ?></p>
                     </div><!-- .site-info-left -->
 
                     <div class="site-info-right">
-						<?php get_template_part( 'template-parts/external-links' ); ?>
+						<?php if ( $footer_links ) : ?>
+							<div class="footer-links">
+								<?php foreach ( $footer_links as $link_row ) : ?>
+									<?php $link = $link_row['link']; ?>
+
+									<?php if ( $link ) : ?>
+										<?php
+										$url    = $link['url'];
+										$title  = $link['title'];
+										$target = $link['target'] ?: '_self';
+										?>
+										<a href="<?php echo esc_url( $url ); ?>" target="<?php echo esc_attr( $target ); ?>">
+											<?php echo esc_html( $title ); ?>
+										</a>
+									<?php endif; ?>
+								<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
                     </div><!-- .site-info-right -->
                 </div><!-- .site-info -->
             </div>

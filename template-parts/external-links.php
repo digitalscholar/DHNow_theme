@@ -1,8 +1,9 @@
 <?php
+$class = $args['class'] ?? '';
 $external_links = get_field( 'external_links', 'option' );
 ?>
 
-<div class="external-links">
+<div class="external-links <?php echo esc_attr( $class ); ?>">
 	<?php foreach ( $external_links as $external_link ) : ?>
     	<a class="external-link" target="_blank" title="<?php echo esc_attr( $external_link['title'] ); ?>" href="<?php echo esc_url( $external_link['url'] ); ?>">
 			<?php echo wp_get_attachment_image( $external_link['icon'], array( 24, 20 ) ); ?>

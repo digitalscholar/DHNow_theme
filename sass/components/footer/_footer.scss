@@ -8,7 +8,7 @@
 	}
 
 	.footer-top {
-		padding: 50px 0 0 0;
+		padding: 50px 0;
 
 		@include xl {
 			padding: 80px 0;
@@ -141,6 +141,17 @@
 					width: 50%;
 					text-align: right;
 				}
+			}
+		}
+
+		.footer-links {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 20px;
+
+			@include xl {
+				justify-content: flex-end;
 			}
 		}
 
