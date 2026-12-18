@@ -17,14 +17,16 @@
     "url": "https://github.com/digitalscholar/DHNow_theme/issues"
   },
   "devDependencies": {
-    "@babel/core": "^7.25.8",
-    "@babel/preset-env": "^7.25.8",
-    "@babel/preset-react": "^7.25.7",
-    "@wordpress/scripts": "^19.2.2",
-    "babel-cli": "^6.26.0",
-    "dir-archiver": "^1.1.1",
-    "node-sass": "^7.0.1",
-    "rtlcss": "^3.5.0"
+    "@wordpress/eslint-plugin": "^30.0.1",
+    "@wordpress/stylelint-config": "^28.0.1",
+    "@wordpress/theme": "^5.2.1",
+    "dir-archiver": "^4.0.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "rtlcss": "^3.5.0",
+    "sass": "^2.1.0",
+    "stylelint": "^18.2.0",
+    "stylelint-scss": "^7.5.0"
   },
   "rtlcssConfig": {
     "options": {
@@ -40,12 +42,12 @@
     "map": false
   },
   "scripts": {
-    "watch": "node-sass sass/ -o ./ --source-map true --output-style expanded --indent-type tab --indent-width 1 -w",
-    "build": "node-sass sass/ -o ./ --output-style compressed",
-    "compile:css": "node-sass sass/ -o ./ && stylelint '*.css' --fix || true && stylelint '*.css' --fix",
+    "watch": "sass sass/:./ --watch --style=expanded",
+    "build": "sass sass/:./ --no-source-map --style=compressed",
+    "compile:css": "sass sass/:./ --no-source-map && stylelint '*.css' --fix || true && stylelint '*.css' --fix",
     "compile:rtl": "rtlcss style.css style-rtl.css",
-    "lint:scss": "wp-scripts lint-style 'sass/**/*.scss'",
-    "lint:js": "wp-scripts lint-js 'js/*.js'",
-    "bundle": "dir-archiver --src . --dest ../dhnow.zip --exclude .DS_Store .stylelintrc.json .eslintrc .git .gitattributes .github .gitignore README.md composer.json composer.lock node_modules vendor package-lock.json package.json .travis.yml phpcs.xml.dist sass style.css.map yarn.lock"
+    "lint:scss": "stylelint 'sass/**/*.scss'",
+    "lint:js": "eslint 'js/*.js'",
+    "bundle": "dir-archiver write --source . --output ../dhnow.zip --exclude=.DS_Store --exclude=.stylelintrc.json --exclude=eslint.config.mjs --exclude=.git --exclude=.gitattributes --exclude=.github --exclude=.gitignore --exclude=README.md --exclude=composer.json --exclude=composer.lock --exclude=node_modules --exclude=vendor --exclude=package-lock.json --exclude=package.json --exclude=.travis.yml --exclude=phpcs.xml.dist --exclude=sass --exclude=style.css.map --exclude=yarn.lock"
   }
 }
